@@ -1,20 +1,58 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="danger">
     <ion-title>
-      Blank
+      Lista de Nombres
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content>
+  <div class="ion-padding">
+    <h2>Agregar Nombres</h2>
+    
+    <ion-item>
+      <ion-label position="stacked">Nombre</ion-label>
+      <ion-input 
+        type="text" 
+        [(ngModel)]="nombreNuevo" 
+        placeholder="Escribe un nombre">
+      </ion-input>
+    </ion-item>
+    
+    <ion-button 
+      expand="block" 
+      color="primary" 
+      (click)="agregarNombre()"
+      [disabled]="!nombreNuevo">
+      Agregar a la lista
+    </ion-button>
+    
+    <ion-card *ngIf="listaNombres.length > 0">
+      <ion-card-header>
+        <ion-card-title>Nombres capturados ({{listaNombres.length}})</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let nombre of listaNombres; let i = index">
+            <ion-label>{{i + 1}}. {{nombre}}</ion-label>
+            <ion-button 
+              slot="end" 
+              color="danger" 
+              size="small"
+              (click)="eliminarNombre(i)">
+              Eliminar
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+    
+    <ion-button 
+      expand="block" 
+      color="success" 
+      (click)="irPagina2()"
+      [disabled]="listaNombres.length === 0">
+      Ir a página 2 ({{listaNombres.length}} nombres)
+    </ion-button>
   </div>
 </ion-content>

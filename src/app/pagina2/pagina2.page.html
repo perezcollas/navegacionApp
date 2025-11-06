@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Página 2 - Lista de Nombres</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="ion-padding">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Nombres Recibidos</ion-card-title>
+        <ion-card-subtitle>Total: {{nombres.length}} nombres</ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-list *ngIf="nombres.length > 0">
+          <ion-item *ngFor="let nombre of nombres; let i = index">
+            <ion-label>
+              <h2>{{i + 1}}. {{nombre}}</h2>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+        
+        <p *ngIf="nombres.length === 0" class="ion-text-center">
+          No se recibieron nombres
+        </p>
+      </ion-card-content>
+    </ion-card>
+    
+    <ion-button expand="block" color="primary" (click)="volver()">
+      Volver a agregar más nombres
+    </ion-button>
+  </div>
+</ion-content>
