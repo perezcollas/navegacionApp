@@ -1,0 +1,7 @@
+{
+  "name": "navegacionApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
